@@ -1,0 +1,14 @@
+name: ci
+on:
+  pull_request:
+  merge_group:
+permissions:
+  contents: read
+jobs:
+  ci-success:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - if: github.event_name == 'merge_group'
+        run: sleep 240; test ! -e FAIL_QUEUE
